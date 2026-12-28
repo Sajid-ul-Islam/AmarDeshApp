@@ -15,9 +15,11 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, onSearchClick }) =
       <div className="flex items-center justify-between px-4 h-14">
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <div className="bg-green-700 text-white font-bold text-lg px-2 py-1 rounded">
-            আ.দে
-          </div>
+          <img
+            src="/icon-192.png"
+            alt="আমার দেশ লোগো"
+            className="w-8 h-8 rounded object-contain"
+          />
           <h1 className={`text-lg font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
             আমার দেশ
           </h1>

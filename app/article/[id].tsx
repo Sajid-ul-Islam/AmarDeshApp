@@ -55,13 +55,20 @@ import {
 } from '../../services/i18n';
 import { getSafeHeaderPaddingTop } from '../../utils/layout';
 import { AmarDeshLogo } from '../../components/AmarDeshLogo';
+import { normalizeRouteParam } from '../../utils/routeParams';
 
 export default function ArticleDetailScreen() {
   const language = useAppStore((state) => state.language);
   const tokens = useThemeTokens();
   const { id } = useLocalSearchParams();
-  const articleId = Array.isArray(id) ? id[0] : id;
+  const articleId = normalizeRouteParam(id);
   const router = useRouter();
+
+  useEffect(() => {
+    if (!articleId) {
+      router.replace('/');
+    }
+  }, [articleId, router]);
   const insets = useSafeAreaInsets();
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [showShareSheet, setShowShareSheet] = useState(false);

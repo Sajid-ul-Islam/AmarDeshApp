@@ -68,16 +68,28 @@ describe('CMS Webhook & Push Notification Server Worker', () => {
   });
 
   it('dispatches push notifications and generates delivery reports', async () => {
-    const report = await dispatchBreakingPushNotification({
-      articleId: 'art-push-test',
-      title: 'ব্রেকিং নিউজ: পরীক্ষা সফল',
-      body: 'সকল টেস্ট সফলভাবে উত্তীর্ণ হয়েছে।',
-      category: 'জাতীয়',
-    });
+    const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ data: [{ status: 'ok', id: 'receipt-1' }] }),
+    } as Response);
 
-    expect(report.success).toBe(true);
-    expect(report.batchId).toBeDefined();
-    expect(report.totalRecipients).toBeGreaterThanOrEqual(1);
-    expect(report.failedCount).toBe(0);
+    try {
+      const report = await dispatchBreakingPushNotification(
+        {
+          articleId: 'art-push-test',
+          title: 'ব্রেকিং নিউজ: পরীক্ষা সফল',
+          body: 'সকল টেস্ট সফলভাবে উত্তীর্ণ হয়েছে।',
+          category: 'জাতীয়',
+        },
+        ['ExponentPushToken[test-token-1]']
+      );
+
+      expect(report.success).toBe(true);
+      expect(report.batchId).toBeDefined();
+      expect(report.totalRecipients).toBeGreaterThanOrEqual(1);
+      expect(report.failedCount).toBe(0);
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });

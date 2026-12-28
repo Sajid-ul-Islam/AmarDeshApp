@@ -57,6 +57,12 @@
         "WRITE_EXTERNAL_STORAGE",
         "POST_NOTIFICATIONS",
         "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "POST_NOTIFICATIONS",
+        "RECEIVE_BOOT_COMPLETED",
         "VIBRATE"
       ],
       "versionCode": 2
@@ -116,7 +122,8 @@
     "updates": {
       "enabled": false,
       "checkAutomatically": "NEVER",
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/0ea4bfdf-df15-4a62-8bb4-7ad00b0f8dd7"
     },
     "runtimeVersion": {
       "policy": "sdkVersion"

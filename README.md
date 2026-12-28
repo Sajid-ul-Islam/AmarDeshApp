@@ -5,9 +5,9 @@
 **A privacy-first, offline-capable news app with intelligent personalization**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org/)
-[![Expo](https://img.shields.io/badge/Expo-50.0.0-000.svg)](https://expo.dev/)
-[![React Native](https://img.shields.io/badge/React%20Native-0.73.0-61DAFB.svg)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue.svg)](https://www.typescriptlang.org/)
+[![Expo](https://img.shields.io/badge/Expo-57.0-000.svg)](https://expo.dev/)
+[![React Native](https://img.shields.io/badge/React%20Native-0.86-61DAFB.svg)](https://reactnative.dev/)
 [![Privacy Rating](https://img.shields.io/badge/Privacy-A%2B-green.svg)](./docs/audit/PRIVACY_AUDIT.md)
 [![Tests](https://img.shields.io/badge/Tests-41%20passing-brightgreen.svg)](./__tests__)
 
@@ -135,8 +135,8 @@ Daily Amar Desh is a Bengali news application that demonstrates **privacy-first 
 
 ### Prerequisites
 
-- Node.js 18+ and npm
-- Expo CLI: `npm install -g expo-cli`
+- Node.js 22.13.0+ and npm
+- Expo CLI (`npx expo`)
 - iOS: Xcode 14+ (for iOS development)
 - Android: Android Studio (for Android development)
 
@@ -164,13 +164,19 @@ Daily Amar Desh is a Bengali news application that demonstrates **privacy-first 
    npm start
    ```
 
-5. **Run on device/emulator**
+5. **Run on device/emulator/web**
    ```bash
-   # iOS
-   npm run ios
-   
    # Android
    npm run android
+
+   # iOS
+   npm run ios
+
+   # Web
+   npm run web
+
+   # Expo Go (LAN)
+   npm run start:go
    ```
 
 ---

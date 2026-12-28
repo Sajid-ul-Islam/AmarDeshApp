@@ -1,3 +1,4 @@
+import * as SecureStore from 'expo-secure-store';
 import {
   generateOfflineSummary,
   getByokAiConfig,
@@ -44,17 +45,32 @@ describe('ByokAiService', () => {
   });
 
   it('saves and retrieves BYOK AI configuration', async () => {
-    await saveByokAiConfig({
-      provider: 'groq',
-      apiKey: 'gsk_test123456789',
-      model: 'llama-3.3-70b-versatile',
-      enabled: true,
-    });
+    const store = new Map<string, string>();
+    const setSpy = jest
+      .spyOn(SecureStore, 'setItemAsync')
+      .mockImplementation(async (key, value) => {
+        store.set(key, value);
+      });
+    const getSpy = jest
+      .spyOn(SecureStore, 'getItemAsync')
+      .mockImplementation(async (key) => store.get(key) ?? null);
 
-    const config = await getByokAiConfig();
-    expect(config.provider).toBe('groq');
-    expect(config.apiKey).toBe('gsk_test123456789');
-    expect(config.enabled).toBe(true);
+    try {
+      await saveByokAiConfig({
+        provider: 'groq',
+        apiKey: 'gsk_test123456789',
+        model: 'llama-3.3-70b-versatile',
+        enabled: true,
+      });
+
+      const config = await getByokAiConfig();
+      expect(config.provider).toBe('groq');
+      expect(config.apiKey).toBe('gsk_test123456789');
+      expect(config.enabled).toBe(true);
+    } finally {
+      setSpy.mockRestore();
+      getSpy.mockRestore();
+    }
   });
 
   it('discovers supported models dynamically from Google Gemini API', async () => {

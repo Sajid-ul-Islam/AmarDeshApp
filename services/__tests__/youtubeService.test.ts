@@ -111,8 +111,16 @@ describe('YouTube Service & Amar Desh Channel Integration', () => {
   });
 
   it('fetches videos falling back gracefully to curated list when offline', async () => {
-    const videos = await fetchAmarDeshVideos(false);
-    expect(videos.length).toBeGreaterThanOrEqual(10);
-    expect(videos[0].youtubeId).toBeDefined();
+    const fetchSpy = jest
+      .spyOn(global, 'fetch')
+      .mockRejectedValueOnce(new Error('Network request failed'));
+
+    try {
+      const videos = await fetchAmarDeshVideos(false);
+      expect(videos.length).toBeGreaterThanOrEqual(10);
+      expect(videos[0].youtubeId).toBeDefined();
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });

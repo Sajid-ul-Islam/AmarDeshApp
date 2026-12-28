@@ -26,6 +26,7 @@ import { formatRelativeTime, toBengaliNumeral } from '../../utils/bengali';
 import type { Article } from '../../types';
 import { getSafeHeaderPaddingTop } from '../../utils/layout';
 import { AmarDeshLogo } from '../../components/AmarDeshLogo';
+import { parseCategorySlug } from '../../utils/routeParams';
 
 export default function CategoryScreen() {
   const { slug } = useLocalSearchParams();
@@ -44,7 +45,7 @@ export default function CategoryScreen() {
     };
   }, []);
 
-  const categorySlug = Array.isArray(slug) ? slug[0] : slug || 'latest';
+  const categorySlug = parseCategorySlug(slug);
   // Accept a slug from the route; fall back to the raw value for unknown
   // sections so a newly added site vertical still renders instead of blanking.
   const categoryMeta =

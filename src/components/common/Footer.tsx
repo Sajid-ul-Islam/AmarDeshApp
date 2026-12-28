@@ -8,9 +8,11 @@ export const Footer: React.FC = () => {
     <footer className={`mt-8 py-6 px-4 border-t ${isDarkMode ? 'bg-gray-900 border-gray-700 text-gray-400' : 'bg-gray-50 border-gray-200 text-gray-600'}`}>
       <div className="max-w-lg mx-auto text-center">
         <div className="flex items-center justify-center gap-2 mb-3">
-          <div className="bg-green-700 text-white font-bold text-sm px-2 py-0.5 rounded">
-            আ.দে
-          </div>
+          <img
+            src="/icon-192.png"
+            alt="আমার দেশ লোগো"
+            className="w-7 h-7 rounded object-contain"
+          />
           <span className={`font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
             আমার দেশ
           </span>
